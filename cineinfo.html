@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CINEINFO — cartazes e informações sobre filmes locais">
+    <link rel="icon" href="favicon.ico">
+    <title>CINEINFO</title>
+    <style>
+        :root{
+            --bg: #000;
+            --nav-bg: #111;
+            --accent: #960000;
+            --accent-strong: #7a0000;
+            --accent-soft: #ff6b6b;
+            --text: #fff;
+            --max-width: 1100px;
+            --gap: 24px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding-top: 80px; /* espaço para a navbar fixa */
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: var(--max-width); margin: 0 auto; padding: 0 20px; }
+
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background-color: var(--nav-bg);
+            color: var(--text);
+            padding: 14px 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+            z-index: 1000;
+            display:flex; align-items:center; justify-content:space-between;
+            gap: 12px;
+        }
+
+        .navbar-left { display:flex; align-items:center; gap:12px; }
+        .navbar h1 { font-size:20px; cursor:pointer; transition: color .2s; }
+        .navbar img { height:52px; width:52px; border-radius:8px; object-fit:cover; transition: transform .18s; }
+
+        nav a { color:var(--text); text-decoration:none; transition: color .2s; }
+        nav a:hover, .navbar h1:hover { color:var(--accent-soft); }
+        .navbar img:hover { transform: scale(1.05); }
+
+        
+        .nav-toggle {
+            display: none;
+            background: transparent;
+            border: 0;
+            color: var(--text);
+            font-size: 22px;
+            cursor: pointer;
+            padding: 6px;
+        }
+
+        .nav-links { display:flex; gap:18px; align-items:center; list-style:none; margin:0; padding:0; }
+        .nav-links li { display:inline-block; }
+        .nav-links a { color:var(--text); }
+
+       
+        .tabs { display:flex; gap:12px; justify-content:center; margin:30px 0; flex-wrap:wrap; }
+        .tab-button {
+            padding:10px 18px; background:var(--accent); color:var(--text);
+            border:0; border-radius:8px; cursor:pointer; font-weight:700;
+            transition: background .15s, transform .12s;
+        }
+        .tab-button:hover { background:var(--accent-strong); transform:translateY(-3px); }
+        .tab-button:focus-visible { outline:3px solid rgba(255,107,107,.25); outline-offset:3px; }
+        .tab-button.active { background:var(--accent-soft); color:#111; }
+
+        .tab-content { display:none; text-align:center; margin:12px auto 40px; padding: 0 12px; }
+        .tab-content.active { display:block; }
+        .tab-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: var(--gap); align-items:start; justify-items:center; }
+        .poster { width:100%; max-width:320px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,.6); display:block; }
+        .caption { color:var(--text); max-width:820px; text-align:left; margin:12px auto; font-size:16px; line-height:2.0; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; }
+
+        
+        @media (max-width: 720px) {
+            .container { padding: 0 16px; }
+            .navbar { padding: 12px 16px; }
+            .nav-toggle { display: inline-flex; align-items:center; justify-content:center; }
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                right: 0;
+                left: 0;
+                background: linear-gradient(180deg, rgba(17,17,17,0.98), rgba(0,0,0,0.95));
+                flex-direction: column;
+                gap: 0;
+                overflow: hidden;
+                max-height: 0;
+                transition: max-height .28s ease;
+                padding: 0 12px;
+                z-index: 999;
+            }
+            .nav-links.open { max-height: 400px; padding: 12px; }
+            .nav-links li { display:block; width:100%; margin:8px 0; }
+            .nav-links a { display:block; padding:10px 12px; border-radius:8px; }
+            .navbar-left { gap:8px; }
+            .navbar img { height:44px; width:44px; }
+            .tabs { margin:18px 0; }
+            .caption { padding:0 8px; font-size:15px; }
+        }
+
+       
+        @media (min-width: 1100px) {
+            :root { --max-width: 1300px; --gap: 28px; }
+            .poster { max-width: 420px; }
+            .navbar img { height:64px; width:64px; }
+            .tabs { gap:16px; margin:40px 0; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" role="banner">
+        <div class="navbar-left">
+            <img src="logo.jpeg" alt="Logo Cineinfo">
+            <h1 tabindex="0">CINEINFO</h1>
+        </div>
+
+        <button class="nav-toggle" aria-expanded="false" aria-label="Abrir menu" id="navToggle">☰</button>
+
+        <ul class="nav-links" role="navigation" aria-label="links principais">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="https://www.instagram.com/1b.infoceep/">1b.infoceep</a></li>
+            <li><a href="https://www.instagram.com/ceephelioxavier/">CEEP</a></li>
+        </ul>
+    </nav>
+
+    <main class="container" role="main">
+        <div class="tabs" role="tablist" aria-label="Selecione um filme">
+            <button class="tab-button active" role="tab" aria-selected="true" aria-controls="panel-0" id="tab-0">Filme 1</button>
+            <button class="tab-button" role="tab" aria-selected="false" aria-controls="panel-1" id="tab-1">Filme 2</button>
+            <button class="tab-button" role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2">Filme 3</button>
+            <button class="tab-button" role="tab" aria-selected="false" aria-controls="panel-3" id="tab-3">Filme 4</button>
+        </div>
+
+        <div id="panel-0" class="tab-content active" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
+            <div class="tab-grid">
+                <img src="filme1.jpeg" alt="Cartaz do filme 1 — Extremoz" class="poster" loading="lazy">
+            </div>
+            <p class="caption">Essa é a história de Extremoz e de como a cidade mudou, cresceu e se transformou com o tempo. No meio dessa evolução, aparece Maria das Graças Bezerra de Souza, que não nasceu aqui, mas chegou com apenas 10 anos e acabou virando parte dessa história. Com o olhar de quem viu tudo acontecer de perto, ela conta como Extremoz saiu do passado e foi construindo o seu próprio futuro.</p>
+        </div>
+
+        <div id="panel-1" class="tab-content" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+            <div class="tab-grid">
+                <img src="filme.jpeg" alt="Cartaz do filme 2 — Cultura" class="poster" loading="lazy">
+            </div>
+            <p class="caption">A cultura é a raiz que alimenta o fruto de um povo. E é desse fruto que nascem as histórias que transformam o mundo.</p>
+        </div>
+
+        <div id="panel-2" class="tab-content" role="tabpanel" aria-labelledby="tab-2" tabindex="0">
+            <div class="tab-grid">
+                <img src="filme3.jpeg" alt="Cartaz do filme 3 — Entrevista com Lula Borges" class="poster" loading="lazy">
+            </div>
+            <p class="caption">Dois entrevistadores do CEEP Hélio Xavier decidem gravar uma conversa com Lula Borges, o professor de Artes mais carismático da escola, para falar sobre Extremoz/RN. Só que a entrevista, que era pra ser simples, acaba revelando histórias, curiosidades e segredos culturais da cidade que eles nem imaginavam — transformando o projeto num passeio inesperado pelo coração de Extremoz.</p>
+        </div>
+
+        <div id="panel-3" class="tab-content" role="tabpanel" aria-labelledby="tab-3" tabindex="0">
+            <div class="tab-grid">
+                <img src="filme4.jpg" alt="Cartaz do filme 4" class="poster" loading="lazy">
+            </div>
+        </div>
+    </main>
+
+    <script>
+      
+        function updateTabs(index) {
+            const contents = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach((b,i) => {
+                const selected = i === index;
+                b.classList.toggle('active', selected);
+                b.setAttribute('aria-selected', selected ? 'true' : 'false');
+            });
+            contents.forEach((c,i) => {
+                c.classList.toggle('active', i === index);
+            });
+            document.querySelector('.tab-content.active')?.focus();
+        }
+
+        function showTab(index) { updateTabs(index); }
+
+        document.querySelectorAll('.tab-button').forEach((btn, idx, list) => {
+            btn.addEventListener('click', () => showTab(idx));
+            btn.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') { list[(idx + 1) % list.length].focus(); e.preventDefault(); }
+                else if (e.key === 'ArrowLeft') { list[(idx - 1 + list.length) % list.length].focus(); e.preventDefault(); }
+                else if (e.key === 'Enter' || e.key === ' ') { showTab(idx); e.preventDefault(); }
+            });
+        });
+
+      
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        navToggle?.addEventListener('click', () => {
+            const open = navLinks.classList.toggle('open');
+            navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+
+       
+        document.querySelectorAll('.nav-links a').forEach(a => {
+            a.addEventListener('click', () => {
+                if (navLinks.classList.contains('open')) {
+                    navLinks.classList.remove('open');
+                    navToggle?.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html
